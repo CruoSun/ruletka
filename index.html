@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Колесо фортуны</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="panel wheel-panel">
+      <div class="wheel-wrap">
+        <div class="pointer" aria-hidden="true"></div>
+        <canvas id="wheelCanvas" width="640" height="640" aria-label="Колесо фортуны"></canvas>
+      </div>
+      <div class="controls">
+        <button class="primary" id="spinButton">Крутить колесо</button>
+      </div>
+      <div class="result" id="resultBox">
+        <p class="result-label">Результат</p>
+        <p class="result-value" id="resultText">Нажмите кнопку, чтобы начать.</p>
+      </div>
+    </section>
+
+    <section class="panel editor">
+      <div class="editor-head">
+        <div>
+          <p class="eyebrow">Ячейки</p>
+          <h2>Ваши слова</h2>
+        </div>
+        <button class="secondary" id="addItemButton">Добавить ячейку</button>
+      </div>
+      <div class="items" id="itemsList"></div>
+      <p class="hint">Минимум две ячейки. Нумерация идёт сверху вниз.</p>
+    </section>
+  </main>
+
+  <template id="itemTemplate">
+    <label class="item-row">
+      <span class="item-index"></span>
+      <input class="item-input" type="text" maxlength="32" placeholder="Введите слово">
+      <button class="icon-button" type="button" aria-label="Удалить ячейку">×</button>
+    </label>
+  </template>
+
+  <script src="./script.js"></script>
+</body>
+</html>
